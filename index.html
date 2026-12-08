@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Sains: Memahami Gerak Benda - IPA Kelas VII</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HALAMAN 1: PEMBUKA (WELCOME SCREEN) -->
+    <section id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="badge-kurikulum">IPA Kelas VII • Kurikulum Merdeka</div>
+            <h1 class="main-title">PETUALANGAN SAINS:<br><span>MEMAHAMI GERAK BENDA</span></h1>
+            <p class="subtitle">Siap menjelajahi dunia gerak melalui misi sains interaktif?</p>
+
+            <!-- Panggung Animasi Benda Bergerak -->
+            <div class="animation-stage">
+                <div class="sky-clouds">☁️ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ☁️</div>
+                <div class="moving-object obj-ball">⚽</div>
+                <div class="moving-object obj-runner">🏃‍♂️</div>
+                <div class="moving-object obj-bike">🚴‍♀️</div>
+                <div class="moving-object obj-car">🚗</div>
+                <div class="road-line"></div>
+            </div>
+
+            <!-- Form Identitas Peserta Didik -->
+            <form id="login-form" class="login-card">
+                <div class="input-group">
+                    <label for="student-name">Nama Lengkap Penjelajah</label>
+                    <input type="text" id="student-name" placeholder="Contoh: Budi Santoso" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="student-class">Kelas</label>
+                    <select id="student-class" required>
+                        <option value="" disabled selected>-- Pilih Kelas --</option>
+                        <option value="VII-A">VII-A</option>
+                        <option value="VII-B">VII-B</option>
+                        <option value="VII-C">VII-C</option>
+                        <option value="VII-D">VII-D</option>
+                        <option value="VII-E">VII-E</option>
+                        <option value="VII-F">VII-F</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary btn-large pulse-anim">
+                    🚀 MULAI PETUALANGAN
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- HALAMAN 2: DASHBOARD & MENU UTAMA -->
+    <section id="main-app" class="screen">
+        <!-- Header Navigasi Atas -->
+        <header class="top-bar">
+            <div class="user-badge">
+                <span class="avatar">🧑‍🔬</span>
+                <div>
+                    <strong id="display-name">Nama Siswa</strong>
+                    <small id="display-class">Kelas VII</small>
+                </div>
+            </div>
+            <div class="mission-progress">
+                <span>Progres Misi: <strong id="progress-text">0/6</strong></span>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Grid Menu Utama -->
+        <nav class="menu-grid" id="main-menu-grid">
+            <button class="menu-card color-blue" onclick="openSection('petunjuk')">
+                <span class="menu-icon">🧭</span>
+                <h3>Petunjuk</h3>
+                <p>Cara bermain & aturan misi</p>
+            </button>
+            <button class="menu-card color-purple" onclick="openSection('tujuan')">
+                <span class="menu-icon">🎯</span>
+                <h3>Tujuan Belajar</h3>
+                <p>Target pencapaian sains</p>
+            </button>
+            <button class="menu-card color-orange" onclick="openSection('materi')">
+                <span class="menu-icon">🗺️</span>
+                <h3>Misi Materi</h3>
+                <p>6 tahap petualangan konsep</p>
+            </button>
+            <button class="menu-card color-red" onclick="openSection('video')">
+                <span class="menu-icon">🎬</span>
+                <h3>Video Sains</h3>
+                <p>Tonton fenomena gerak</p>
+            </button>
+            <button class="menu-card color-teal" onclick="openSection('simulasi')">
+                <span class="menu-icon">🏎️</span>
+                <h3>Simulasi Lab</h3>
+                <p>Eksperimen mobil & lintasan</p>
+            </button>
+            <button class="menu-card color-green" onclick="openSection('latihan')">
+                <span class="menu-icon">🧩</span>
+                <h3>Latihan Soal</h3>
+                <p>10 kuis berhadiah umpan balik</p>
+            </button>
+            <button class="menu-card color-gold" onclick="openSection('evaluasi')">
+                <span class="menu-icon">🏆</span>
+                <h3>Evaluasi Akhir</h3>
+                <p>Ujian misi & kirim nilai</p>
+            </button>
+            <button class="menu-card color-pink" onclick="openSection('hasil')">
+                <span class="menu-icon">📊</span>
+                <h3>Hasil Belajar</h3>
+                <p>Rapor & sertifikat misi</p>
+            </button>
+        </nav>
+
+        <!-- AREA KONTEN DINAMIS -->
+        <main class="content-wrapper">
+            <button id="btn-back-menu" class="btn-back hidden" onclick="backToMenu()">
+                ⬅️ Kembali ke Menu Utama
+            </button>
+
+            <!-- 1. PETUNJUK PENGGUNAAN -->
+            <div id="sec-petunjuk" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🧭 Petunjuk Petualangan Sains</h2>
+                    <ul class="guide-list">
+                        <li><strong>1. Baca Tujuan Belajar:</strong> Pahami target kemampuan yang akan kamu kuasai hari ini.</li>
+                        <li><strong>2. Selesaikan Misi Materi Berurutan:</strong> Terdapat 6 misi materi. Selesaikan Misi 1 untuk membuka gembok Misi 2, dan seterusnya!</li>
+                        <li><strong>3. Lakukan Eksperimen:</strong> Gunakan <em>Simulasi Lab</em> untuk mencoba sendiri hubungan kecepatan, waktu, jarak, dan perpindahan.</li>
+                        <li><strong>4. Berlatih Tanpa Takut Salah:</strong> Kerjakan 10 soal di menu <em>Latihan Soal</em>. Setiap jawaban langsung diberi pembahasan.</li>
+                        <li><strong>5. Ujian Evaluasi Akhir:</strong> Kerjakan 10 soal evaluasi dengan sungguh-sungguh. Setelah selesai, klik tombol kirim agar nilaimu otomatis tercatat di buku nilai Guru.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. TUJUAN PEMBELAJARAN -->
+            <div id="sec-tujuan" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🎯 Capaian & Tujuan Pembelajaran</h2>
+                    <div class="cp-banner">
+                        <strong>Capaian Pembelajaran (Kurikulum Merdeka):</strong><br>
+                        Peserta didik mampu memahami konsep gerak benda serta penerapannya dalam kehidupan sehari-hari.
+                    </div>
+                    <h3>Setelah menyelesaikan seluruh petualangan, kamu diharapkan mampu:</h3>
+                    <ol class="goal-list">
+                        <li>Menjelaskan pengertian gerak benda secara ilmiah.</li>
+                        <li>Memahami konsep titik acuan dan kedudukan suatu benda.</li>
+                        <li>Membedakan besaran jarak dan perpindahan dengan tepat.</li>
+                        <li>Memahami perbedaan serta menghitung kelajuan dan kecepatan.</li>
+                        <li>Mengidentifikasi berbagai jenis gerak dalam kehidupan sehari-hari.</li>
+                        <li>Menyelesaikan permasalahan sederhana tentang gerak benda.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 3. MATERI PEMBELAJARAN (SISTEM MISI TERKUNCI) -->
+            <div id="sec-materi" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🗺️ Peta Misi Materi Gerak Benda</h2>
+                    <p class="hint-text">Klik misi yang terbuka untuk mempelajari konsep dan membuka misi berikutnya!</p>
+                    
+                    <!-- Peta Pemilihan Misi -->
+                    <div id="mission-selector" class="mission-grid"></div>
+
+                    <!-- Tampilan Slide Materi Aktif -->
+                    <div id="mission-viewer" class="mission-viewer hidden">
+                        <div class="mission-header">
+                            <span id="mission-badge" class="badge-kurikulum">Misi 1</span>
+                            <h3 id="mission-title">Judul Materi</h3>
+                        </div>
+                        <div id="mission-illustration" class="illustration-box"></div>
+                        <div id="mission-body" class="mission-text"></div>
+                        <div class="mission-example">
+                            <strong>💡 Contoh Kehidupan Sehari-hari:</strong>
+                            <p id="mission-example-text"></p>
+                        </div>
+                        <div class="mission-actions">
+                            <button class="btn-secondary" onclick="closeMissionViewer()">Daftar Misi</button>
+                            <button id="btn-complete-mission" class="btn-primary" onclick="completeCurrentMission()">
+                                ✅ Selesaikan Misi & Buka Berikutnya
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. VIDEO PEMBELAJARAN -->
+            <div id="sec-video" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🎬 Bioskop Sains: Video Pembelajaran</h2>
+                    <p>Tonton video penjelasan visual tentang konsep gerak, jarak, perpindahan, dan kelajuan berikut ini:</p>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/videoseries?list=PL861E1969A4F94F64" title="Video Pembelajaran IPA Gerak Benda" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-note">
+                        <strong>Catatan Belajar:</strong> Perhatikan bagaimana perubahan posisi terhadap titik acuan menentukan apakah sebuah benda dikatakan bergerak atau diam!
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. SIMULASI INTERAKTIF -->
+            <div id="sec-simulasi" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🏎️ Lab Simulasi Gerak Mobil</h2>
+                    <p>Atur kecepatan, waktu perjalanan, dan arah gerak mobil untuk mengamati perbedaan <strong>Jarak Tempuh</strong> dan <strong>Perpindahan</strong>!</p>
+
+                    <div class="sim-controls">
+                        <div class="control-item">
+                            <label>Kecepatan Mobil (<span id="val-speed">10</span> m/s)</label>
+                            <input type="range" id="sim-speed" min="2" max="25" value="10" oninput="updateSimLabels()">
+                        </div>
+                        <div class="control-item">
+                            <label>Waktu Perjalanan (<span id="val-time">5</span> detik)</label>
+                            <input type="range" id="sim-time" min="1" max="10" value="5" oninput="updateSimLabels()">
+                        </div>
+                        <div class="control-item">
+                            <label>Mode Lintasan:</label>
+                            <select id="sim-mode">
+                                <option value="lurus">Gerak Lurus ke Kanan (+)</option>
+                                <option value="bolak-balik">Maju Lalu Mundur (Uji Perpindahan)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="sim-buttons">
+                        <button id="btn-sim-start" class="btn-primary" onclick="startSimulation()">▶️ Jalankan Mobil</button>
+                        <button class="btn-secondary" onclick="resetSimulation()">🔄 Reset Posisi</button>
+                    </div>
+
+                    <!-- Canvas Animasi Lintasan -->
+                    <div class="canvas-wrapper">
+                        <canvas id="simCanvas" width="800" height="220"></canvas>
+                    </div>
+
+                    <!-- Panel Hasil Langsung -->
+                    <div class="sim-telemetry">
+                        <div class="tele-card">
+                            <span>Posisi Awal (X₀)</span>
+                            <strong id="tele-x0">0 m</strong>
+                        </div>
+                        <div class="tele-card">
+                            <span>Posisi Sekarang (Xₜ)</span>
+                            <strong id="tele-xt">0 m</strong>
+                        </div>
+                        <div class="tele-card highlight-blue">
+                            <span>Total Jarak Tempuh</span>
+                            <strong id="tele-distance">0 m</strong>
+                        </div>
+                        <div class="tele-card highlight-orange">
+                            <span>Perpindahan (ΔX)</span>
+                            <strong id="tele-displacement">0 m</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. LATIHAN SOAL (10 SOAL + UMPAN BALIK LANGSUNG) -->
+            <div id="sec-latihan" class="sub-section hidden">
+                <div class="card-box">
+                    <div class="quiz-top-bar">
+                        <h2>🧩 Latihan Soal Interaktif</h2>
+                        <div class="score-pill">Skor Latihan: <span id="practice-score">0</span></div>
+                    </div>
+                    <div id="practice-container"></div>
+                </div>
+            </div>
+
+            <!-- 7. EVALUASI AKHIR (10 SOAL + KIRIM SPREADSHEET) -->
+            <div id="sec-evaluasi" class="sub-section hidden">
+                <div class="card-box">
+                    <div class="quiz-top-bar">
+                        <h2>🏆 Evaluasi Akhir Petualangan</h2>
+                        <div class="timer-pill">⏱️ Waktu: <span id="eval-timer">00:00</span></div>
+                    </div>
+                    <div id="eval-intro">
+                        <p>Uji pemahamanmu melalui 10 soal pilihan ganda (Mudah, Sedang, Menantang). Nilai akan dihitung otomatis dan dikirim ke Google Spreadsheet Guru.</p>
+                        <button class="btn-primary btn-large" onclick="startEvaluation()">🚀 Mulai Kerjakan Evaluasi</button>
+                    </div>
+                    <div id="eval-container" class="hidden"></div>
+                </div>
+            </div>
+
+            <!-- 8. FITUR HASIL BELAJAR -->
+            <div id="sec-hasil" class="sub-section hidden">
+                <div class="card-box report-card">
+                    <h2>📊 Kartu Hasil Belajar Sains</h2>
+                    <div id="report-empty" class="empty-state">
+                        <p>Kamu belum menyelesaikan <strong>Evaluasi Akhir</strong>. Yuk selesaikan evaluasi terlebih dahulu untuk melihat rapor hasil belajarmu!</p>
+                        <button class="btn-primary" onclick="openSection('evaluasi')">Ke Halaman Evaluasi</button>
+                    </div>
+
+                    <div id="report-content" class="hidden">
+                        <div class="predicate-box" id="rep-predicate-box">
+                            <span class="trophy-big">🏅</span>
+                            <h3 id="rep-predicate">SANGAT BAIK</h3>
+                            <p id="rep-feedback">Luar biasa! Kamu menguasai konsep gerak benda dengan sangat baik.</p>
+                        </div>
+
+                        <div class="report-grid">
+                            <div class="rep-item"><span>Nama Peserta Didik</span><strong id="rep-name">-</strong></div>
+                            <div class="rep-item"><span>Kelas</span><strong id="rep-class">-</strong></div>
+                            <div class="rep-item"><span>Nilai Akhir</span><strong id="rep-score" class="big-score">0</strong></div>
+                            <div class="rep-item"><span>Waktu Pengerjaan</span><strong id="rep-duration">-</strong></div>
+                            <div class="rep-item text-green"><span>Jawaban Benar</span><strong id="rep-correct">0</strong></div>
+                            <div class="rep-item text-red"><span>Jawaban Salah</span><strong id="rep-wrong">0</strong></div>
+                        </div>
+
+                        <div id="sync-status-box" class="sync-status"></div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
